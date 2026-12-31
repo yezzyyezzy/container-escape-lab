@@ -28,13 +28,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        level: ["01", "02", "03", "04"]   # 新增关卡时把关号加进来
+        # 只在 GitHub 托管 runner 上验证与环境无关的关卡。
+        # 第 1 关（挂宿主根磁盘）和第 4 关（cgroup v1 release_agent）依赖
+        # 完整虚拟机 / cgroup v1，而托管 runner 是 cgroup v2、根文件系统也不是普通块设备，
+        # 跑不了——这两关在 cgroup v1 的实验机上本地验证。
+        level: ["02", "03"]
     steps:
       - uses: actions/checkout@v4
       - name: 起环境
-        run: ./lab.sh start ${{ matrix.level }}
+        run: sudo bash lab.sh start ${{ matrix.level }}
       - name: 跑参考解法并验证通关
-        run: ./lab.sh solve ${{ matrix.level }}
+        run: sudo bash lab.sh solve ${{ matrix.level }}
       - name: 清理
         if: always()
-        run: ./lab.sh clean ${{ matrix.level }}
+        run: sudo bash lab.sh clean ${{ matrix.level }}

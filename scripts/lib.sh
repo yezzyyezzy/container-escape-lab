@@ -12,6 +12,8 @@ c_ylw() { printf '\033[33m%s\033[0m\n' "$*"; }
 c_dim() { printf '\033[2m%s\033[0m\n' "$*"; }
 
 # 选出能用的 docker 命令（直接用，或 sudo）。全程用 $DOCKER 调用。
+# DOCKER / SUDO 由各关脚本 source 本文件后使用，这里单独检查时会被误判为未用。
+# shellcheck disable=SC2034
 lab::init_docker() {
   if docker info >/dev/null 2>&1; then DOCKER="docker"; SUDO="";
   elif command -v sudo >/dev/null 2>&1 && sudo docker info >/dev/null 2>&1; then DOCKER="sudo docker"; SUDO="sudo";
