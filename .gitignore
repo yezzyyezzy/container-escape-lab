@@ -1,0 +1,4 @@
+# 运行时状态（flag 等），不进仓库
+/.state/
+*.local
+.DS_Store
